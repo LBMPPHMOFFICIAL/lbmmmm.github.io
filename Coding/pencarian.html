@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Turath Indonesia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Book+Antiqua:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        @font-face {
+            font-family: 'Uthman Taha Naskh';
+            src: url('https://raw.githubusercontent.com/google/fonts/main/ofl/scheherazade/Scheherazade-Regular.ttf') format('truetype');
+        }
+    </style>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 960px;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        .card-body {
+            padding: 2rem;
+        }
+        .card h5 {
+            color: #007bff;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .card p[lang="id"], .card p:lang(id) {
+            line-height: 1.6;
+            color: #555;
+            text-align: justify;
+            text-align-last: left;
+            direction: ltr;
+            font-family: 'Book Antiqua', serif;
+            font-size: 0.95rem; 
+        }
+
+        .card p[lang="ar"], .card p:lang(ar) {
+            text-align: justify;
+            text-align-last: right;
+            direction: rtl;
+            font-family: 'Uthman Taha Naskh', 'Traditional Arabic', serif;
+            font-size: 1.25rem;
+        }
+        
+        h2, .text-muted, .input-group-text, button, #hasil li {
+            font-family: 'Poppins', sans-serif;
+        }
+        #hasil li[dir="rtl"] {
+            font-family: 'Uthman Taha Naskh', serif;
+        }
+
+        .form-control {
+            border-radius: 30px;
+            padding: 1rem 1.5rem;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s ease;
+        }
+        .form-control:focus {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-color: #007bff;
+        }
+        mark {
+            background-color: #ffeb3b;
+            padding: 0 3px;
+            border-radius: 3px;
+        }
+        #hasil ul {
+            margin-top: 1rem;
+            padding-left: 20px;
+            border-left: 3px solid #007bff;
+            text-align: left;
+        }
+        #hasil ul[dir="rtl"] {
+            padding-right: 20px;
+            padding-left: 0;
+            border-left: none;
+            border-right: 3px solid #007bff;
+            text-align: right;
+        }
+        #hasil li {
+            margin-bottom: 0.5rem;
+            color: #555;
+            list-style: none;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #007bff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .spinner-grow {
+            width: 3rem;
+            height: 3rem;
+        }
+        .btn-warning {
+            background-color: #ffc107;
+            border-color: #ffc107;
+            color: #333;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        .btn-warning:hover {
+            background-color: #e0a800;
+            border-color: #e0a800;
+            color: #333;
+        }
+        .btn-warning > i {
+            color: #333;
+        }
+    </style>
+</head>
+<body class="bg-light text-dark">
+    <div class="container py-5">
+        <div class="header">
+            <h2>📚 Maktabah LBM PPHM</h2>
+            <p class="text-muted">Jelajahi dan temukan teks-teks bersejarah dengan mudah.</p>
+        </div>
+        
+        <div class="input-group mb-3">
+            <span class="input-group-text border-0 bg-white rounded-start-pill"><i class="fas fa-search text-muted"></i></span>
+            <input type="text" id="searchInput" class="form-control border-0 rounded-end-0" placeholder="Masukkan kata kunci atau frasa...">
+        </div>
+        
+        <div class="d-flex justify-content-between mb-4">
+            <button id="btnExactMatch" class="btn btn-warning flex-fill me-2"><i class="fas fa-quote-left me-2"></i>Cari Sama Persis</button>
+            <button id="btnFlexible" class="btn btn-warning flex-fill"><i class="fas fa-search-plus me-2"></i>Cari Fleksibel</button>
+        </div>
+        
+        <div id="hasil"></div>
+    </div>
+
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+        import { getFirestore, collection, query, getDocs } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-analytics.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDkvA4SIGA5kLDBU8heWIqh4QqT5faYbeA",
+            authDomain: "maktabah-indonesia.firebaseapp.com",
+            projectId: "maktabah-indonesia",
+            storageBucket: "maktabah-indonesia.firebasestorage.app",
+            messagingSenderId: "496360715757",
+            appId: "1:496360715757:web:3d562e20fddf2177a663e4",
+            measurementId: "G-JLLGSXPPQ4"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const analytics = getAnalytics(app);
+
+        const searchInput = document.getElementById("searchInput");
+        const hasilDiv = document.getElementById("hasil");
+        const btnExactMatch = document.getElementById("btnExactMatch");
+        const btnFlexible = document.getElementById("btnFlexible");
+
+        function highlightKeyword(text, keywords) {
+            if (!text || !keywords || keywords.length === 0) return text;
+            let highlightedText = text;
+            for (const keyword of keywords) {
+                const regex = new RegExp(`(${keyword})`, "gi");
+                highlightedText = highlightedText.replace(regex, '<mark>$1</mark>');
+            }
+            return highlightedText;
+        }
+
+        function isArabic(text) {
+            const arabicRegex = /[\u0600-\u06FF]/;
+            return arabicRegex.test(text);
+        }
+
+        async function cariData(keyword, isExactMatch) {
+            hasilDiv.innerHTML = `
+                <div class="d-flex justify-content-center mt-5">
+                    <div class="spinner-grow text-primary" role="status">
+                        <span class="visually-hidden">Mencari...</span>
+                    </div>
+                </div>
+            `;
+
+            if (!keyword || keyword.length < 3) {
+                 hasilDiv.innerHTML = `<p class='text-center text-muted mt-5'>Masukkan minimal 3 karakter untuk memulai pencarian.</p>`;
+                 return;
+            }
+
+            const q = query(collection(db, "masalah"));
+            const snapshot = await getDocs(q);
+
+            const hasil = [];
+            const trimmedKeyword = keyword.trim().toLowerCase();
+            let searchKeywords = [];
+
+            if (isExactMatch) {
+                searchKeywords.push(trimmedKeyword);
+            } else {
+                searchKeywords = trimmedKeyword.split(/\s+/).filter(k => k.length > 0);
+            }
+            
+            snapshot.forEach((doc) => {
+                const data = doc.data();
+                const judul = data.judul || "";
+                const isi = data.deskripsi || data.isi || "";
+                const pertanyaan = data.pertanyaan || [];
+                
+                const fullText = `${judul} ${isi} ${pertanyaan.join(' ')}`.toLowerCase();
+
+                let isMatch = true;
+                for (const k of searchKeywords) {
+                    if (!fullText.includes(k)) {
+                        isMatch = false;
+                        break;
+                    }
+                }
+
+                if (isMatch) {
+                    hasil.push({
+                        judul: highlightKeyword(judul, searchKeywords),
+                        isi: highlightKeyword(isi, searchKeywords),
+                        pertanyaan: pertanyaan.map(p => highlightKeyword(p, searchKeywords)),
+                        isArabicContent: isArabic(judul) || isArabic(isi)
+                    });
+                }
+            });
+
+            if (hasil.length === 0) {
+                hasilDiv.innerHTML = "<p class='text-center text-muted mt-5'>Tidak ditemukan. Coba kata kunci lain.</p>";
+            } else {
+                hasilDiv.innerHTML = hasil.map(item => `
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5>${item.judul}</h5>
+                            <p ${item.isArabicContent ? 'lang="ar"' : 'lang="id"'}>${item.isi}</p>
+                            ${item.pertanyaan.length > 0 ? `<ul ${item.isArabicContent ? 'dir="rtl"' : 'dir="ltr"'}>` + item.pertanyaan.map(q => `<li ${isArabic(q) ? 'dir="rtl"' : 'dir="ltr"'}> <i class="fas fa-question-circle text-primary me-2"></i>${q}</li>`).join('') + '</ul>' : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        btnExactMatch.addEventListener("click", () => {
+            const keyword = searchInput.value;
+            cariData(keyword, true);
+        });
+
+        btnFlexible.addEventListener("click", () => {
+            const keyword = searchInput.value;
+            cariData(keyword, false);
+        });
+
+        searchInput.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                const keyword = searchInput.value;
+                cariData(keyword, false);
+            }
+        });
+    </script>
+</body>
+</html>

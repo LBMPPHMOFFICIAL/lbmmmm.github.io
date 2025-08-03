@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koleksi Maktabah LBM PPHM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=KFGQPC+Uthman+Taha+Naskh&display=swap">
+    
+    <style>
+        /* ==================================== */
+        /* Desain Variabel                      */
+        /* ==================================== */
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #6c757d;
+            --accent-color: #f59e0b;
+            --background-color: #f3f4f6;
+            --card-background: #ffffff;
+            --text-color: #1f2937;
+            --border-color: #e5e7eb;
+            --shadow-color: rgba(0, 0, 0, 0.08);
+            --font-family: 'Poppins', sans-serif;
+            --arabic-font-family: 'KFGQPC Uthman Taha Naskh', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+        }
+
+        /* ==================================== */
+        /* Gaya Umum (untuk Desktop)            */
+        /* ==================================== */
+        body {
+            font-family: var(--font-family);
+            background-color: var(--background-color);
+            color: var(--text-color);
+            padding: 20px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background-color: var(--card-background);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            transition: all 0.4s ease-in-out;
+            border: 1px solid var(--border-color);
+        }
+        
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+        
+        .header i {
+            margin-right: 15px;
+            color: var(--accent-color);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--secondary-color);
+            font-size: 1.1em;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 12px 18px;
+            font-size: 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background-color: var(--card-background);
+            appearance: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: var(--font-family);
+        }
+
+        .form-select:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+        }
+        
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+        }
+        
+        .select-wrapper {
+            position: relative;
+        }
+        
+        .select-wrapper::after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+            pointer-events: none;
+        }
+
+        /* ==================================== */
+        /* Area Hasil                           */
+        /* ==================================== */
+        .result-title {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            font-size: 1.8em;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .result-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        #result-container {
+            min-height: 100px;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            background-color: var(--background-color);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        #result-container p {
+            color: var(--secondary-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .title-list li {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--card-background);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 2px 8px var(--shadow-color);
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .title-list li:hover, .title-list li.active {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px var(--shadow-color);
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .title-list li.active {
+             transform: none;
+        }
+        
+        .title-list li.active:hover {
+            box-shadow: 0 8px 20px var(--shadow-color);
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* ==================================== */
+        /* Detail Dokumen                       */
+        /* ==================================== */
+        .detail-card {
+            padding: 25px;
+            margin-top: 20px;
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px var(--shadow-color);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        .detail-title {
+            font-size: 1.8em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        /* Gaya dasar untuk semua deskripsi */
+        .detail-description {
+            color: var(--text-color);
+            white-space: pre-wrap;
+            background-color: #fef3c7;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        /* KELAS KHUSUS UNTUK TEKS ARAB */
+        .text-arabic {
+            font-family: var(--arabic-font-family);
+            font-size: 1.5rem; 
+            line-height: 2; 
+            direction: rtl;
+            text-align: justify;
+        }
+
+        /* KELAS KHUSUS UNTUK TEKS LATIN/INDONESIA */
+        .text-latin {
+            font-family: var(--font-family);
+            font-size: 1em; 
+            line-height: 1.8; 
+            direction: ltr;
+            text-align: justify;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==================================== */
+        /* Indikator Loading                    */
+        /* ==================================== */
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ==================================== */
+        /* Penyesuaian Responsif untuk Mobile   */
+        /* ==================================== */
+        @media (max-width: 768px) {
+            body {
+                padding: 0;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 3px; /* Padding sangat minimal */
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            
+            .header {
+                font-size: 1.4em; /* Ukuran font header diperkecil lagi */
+                margin-bottom: 8px;
+                padding: 5px 3px; /* Padding samping minimal */
+            }
+            
+            .header i {
+                font-size: 1em;
+            }
+
+            .form-label {
+                font-size: 0.85em; /* Ukuran font label diperkecil lagi */
+                margin-bottom: 4px;
+                padding-left: 3px; /* Padding samping minimal */
+            }
+            
+            .form-group {
+                margin-bottom: 10px;
+            }
+
+            .form-select {
+                padding: 5px 7px; /* Padding select sangat minimal */
+                font-size: 12px; /* Ukuran font select sangat kecil */
+                border-width: 1px; /* Ketebalan border dikurangi */
+                border-radius: 5px; /* Border radius dikurangi */
+            }
+            
+            .select-wrapper::after {
+                right: 8px; /* Memindahkan ikon panah lebih ke pinggir */
+                font-size: 0.7em;
+            }
+
+            .result-title {
+                font-size: 1.1em; /* Ukuran font judul hasil diperkecil lagi */
+                margin-top: 12px;
+                margin-bottom: 8px;
+                padding-left: 3px;
+            }
+
+            #result-container {
+                padding: 5px; /* Padding kontainer hasil dikurangi */
+                border-radius: 8px;
+            }
+
+            .title-list li {
+                padding: 7px 8px; /* Padding daftar judul sangat minimal */
+                font-size: 0.75em; /* Ukuran font judul daftar diperkecil */
+                margin-bottom: 5px;
+                border-radius: 4px; /* Mengurangi border-radius */
+            }
+
+            .detail-card {
+                padding: 6px; /* Padding card detail sangat minimal */
+            }
+
+            .detail-title {
+                font-size: 1.05em; /* Ukuran font judul detail diperkecil lagi */
+                margin-bottom: 4px;
+                padding-bottom: 3px;
+            }
+            
+            .detail-description {
+                padding: 4px; /* Padding di sekitar deskripsi sangat minimal */
+            }
+
+            /* ==================================== */
+            /* Perubahan utama untuk teks deskripsi */
+            /* ==================================== */
+            .text-arabic {
+                font-size: 1rem; /* Ukuran font Arab sangat kecil */
+                line-height: 1.4;
+            }
+            
+            .text-latin {
+                font-size: 0.7em; /* Ukuran font Latin/Indonesia sangat kecil */
+                line-height: 1.3;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="header"><i class="fas fa-book-quran"></i> Koleksi Maktabah LBM PPHM</h1>
+        
+        <div class="form-group">
+            <label for="kategori" class="form-label">Pilih Kategori</label>
+            <div class="select-wrapper">
+                <select id="kategori" class="form-select">
+                    <option value="">-- Pilih Kategori --</option>
+                    <optgroup label="SEPUTAR AL-QUR'AN">
+                        <option value="TAJWID">TAJWID</option>
+                        <option value="TAFSIR">TAFSIR</option>
+                    </optgroup>
+                    <option value="AL-HADIST">AL-HADIST</option>
+                    <option value="AQIDAH">AQIDAH</option>
+                    <option value="THAHARAH">THAHARAH</option>
+                    <option value="SHALAT">SHALAT</option>
+                    <option value="ZAKAT INFAQ SHODAQOH">ZAKAT INFAQ SHODAQOH</option>
+                    <option value="PUASA">PUASA</option>
+                    <option value="HAJI">HAJI</option>
+                    <option value="MU'AMALAH">MU'AMALAH</option>
+                    <option value="MUNAKAHAT">MUNAKAHAT</option>
+                    <option value="KELUARGA">KELUARGA</option>
+                    <option value="MUSLIMAH">MUSLIMAH</option>
+                    <option value="JANAZAH">JANAZAH</option>
+                    <option value="MAWARITS">MAWARITS</option>
+                    <option value="WAQAF">WAQAF</option>
+                    <option value="MAKANAN & MINUMAN">MAKANAN & MINUMAN</option>
+                    <option value="UDHKHIYYAH">UDHKHIYYAH</option>
+                    <option value="HEWAN">HEWAN</option>
+                    <option value="SUMPAH & NADZAR">SUMPAH & NADZAR</option>
+                    <option value="JINAYAT - HUDUD - JIHAD">JINAYAT - HUDUD - JIHAD</option>
+                    <option value="KONTEMPORER">KONTEMPORER</option>
+                    <option value="USHUL FIQIH">USHUL FIQIH</option>
+                    <option value="SIYASAH & KEBANGSAAN">SIYASAH & KEBANGSAAN</option>
+                    <option value="ADAB DAN AKHLAQ">ADAB DAN AKHLAQ</option>
+                    <option value="TASHAWUF">TASHAWUF</option>
+                    <option value="DOA WIRID SHOLAWAT & DZIKIR">DOA WIRID SHOLAWAT & DZIKIR</option>
+                    <option value="FADHOILUL A'MAAL">FADHOILUL A'MAAL</option>
+                    <option value="TARIKH">TARIKH</option>
+                    <option value="KITAB KUNING">KITAB KUNING</option>
+                    <option value="MAKALAH ASWAJA">MAKALAH ASWAJA</option>
+                    <option value="HIKMAH">HIKMAH</option>
+                    <option value="ILMU ALAT">ILMU ALAT</option>
+                    <optgroup label="SERBA SERBI">
+                        <option value="MAKAN">MAKAN</option>
+                        <option value="MINUM">MINUM</option>
+                    </optgroup>
+                </select>
+            </div>
+        </div>
+
+        <h2 class="result-title">Daftar Judul</h2>
+        <div id="result-container">
+            <p>Silakan pilih kategori di atas untuk menampilkan daftar judul.</p>
+        </div>
+        
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+        import { 
+            getFirestore, 
+            collection, 
+            getDocs, 
+            query, 
+            where 
+        } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDkvA4SIGA5kLDBU8heWIqh4QqT5faYbeA",
+            authDomain: "maktabah-indonesia.firebaseapp.com",
+            projectId: "maktabah-indonesia",
+            storageBucket: "maktabah-indonesia.appspot.com",
+            messagingSenderId: "496360715757",
+            appId: "1:496360715757:web:3d562e20fddf2177a663e4",
+            measurementId: "G-JLLGSXPPQ4"
+        };
+        
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const selectElement = document.getElementById('kategori');
+        const resultContainer = document.getElementById('result-container');
+        
+        let allData = [];
+
+        async function fetchTitlesByCategory(selectedCategory) {
+            resultContainer.innerHTML = '<div class="loading-spinner"></div>';
+
+            if (!selectedCategory) {
+                resultContainer.innerHTML = '<p>Silakan pilih kategori di atas untuk menampilkan daftar judul.</p>';
+                return;
+            }
+
+            try {
+                const masalahCollectionRef = collection(db, 'masalah');
+                const q = query(masalahCollectionRef, where("kategori", "==", selectedCategory));
+                
+                const querySnapshot = await getDocs(q);
+                
+                if (querySnapshot.empty) {
+                    resultContainer.innerHTML = `<p>Tidak ada data untuk kategori "${selectedCategory}".</p>`;
+                    allData = [];
+                    return;
+                }
+
+                allData = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+                const titleList = document.createElement('ul');
+                titleList.className = 'title-list';
+                
+                allData.forEach(data => {
+                    const listItem = document.createElement('li');
+                    listItem.textContent = data.judul || 'Judul tidak tersedia';
+                    listItem.setAttribute('data-id', data.id);
+                    
+                    listItem.addEventListener('click', (e) => {
+                        showDocumentDetail(data.id, e.target);
+                    });
+
+                    titleList.appendChild(listItem);
+                });
+                
+                resultContainer.innerHTML = '';
+                resultContainer.appendChild(titleList);
+
+            } catch (error) {
+                console.error("Gagal mengambil data berdasarkan kategori:", error);
+                resultContainer.innerHTML = '<p style="color:red;">Terjadi kesalahan saat memuat data.</p>';
+            }
+        }
+        
+        function showDocumentDetail(docId, clickedElement) {
+            const docData = allData.find(data => data.id === docId);
+
+            if (!docData) {
+                const errorElement = document.createElement('div');
+                errorElement.className = 'detail-card';
+                errorElement.innerHTML = `<p style="color:red;">Data tidak ditemukan.</p>`;
+                
+                const oldDetail = document.querySelector('.detail-card');
+                if(oldDetail) oldDetail.remove();
+                
+                clickedElement.after(errorElement);
+                return;
+            }
+
+            const oldDetail = document.querySelector('.detail-card');
+            if(oldDetail) oldDetail.remove();
+
+            document.querySelectorAll('.title-list li').forEach(li => li.classList.remove('active'));
+
+            clickedElement.classList.add('active');
+
+            const detailElement = document.createElement('div');
+            detailElement.className = 'detail-card';
+            
+            const containsArabic = /[\u0600-\u06FF]/.test(docData.deskripsi);
+            
+            let descriptionClass = '';
+            if (containsArabic) {
+                descriptionClass = 'detail-description text-arabic';
+            } else {
+                descriptionClass = 'detail-description text-latin';
+            }
+
+            detailElement.innerHTML = `
+                <h3 class="detail-title">${docData.judul || 'Judul tidak tersedia'}</h3>
+                <p class="${descriptionClass}">${docData.deskripsi || 'Deskripsi tidak tersedia'}</p>
+            `;
+            
+            clickedElement.after(detailElement);
+        }
+
+        selectElement.addEventListener('change', (event) => {
+            const selectedCategory = event.target.value;
+            fetchTitlesByCategory(selectedCategory);
+        });
+    </script>
+</body>
+</html>

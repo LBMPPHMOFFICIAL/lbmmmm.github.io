@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maktabah LBM PPHM | Perpustakaan Digital</title>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Coming+Soon&family=Permanent+Marker&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Gaya dasar untuk body dan html */
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Coming Soon', cursive; /* Menggunakan font Coming Soon sebagai font utama */
+            color: #ffffff;
+        }
+
+        /* Latar belakang halaman utama */
+        .bg {
+            background-image: url('gambarlatar.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Lapisan overlay gelap untuk memperjelas teks di atas gambar latar */
+        .bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* Mengatur tingkat kegelapan */
+            z-index: -1;
+        }
+
+        /* Gaya untuk judul h1 */
+        h1 {
+            font-family: 'Permanent Marker', cursive; /* Menggunakan font Permanent Marker untuk judul */
+            font-size: 50px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7); /* Efek bayangan pada teks */
+            margin-bottom: 0; /* Menghilangkan margin bawah default */
+            animation: fadeInTop 1.5s ease-out; /* Animasi custom */
+        }
+        
+        /* Gaya untuk paragraf di bawah judul */
+        p {
+            font-family: 'Coming Soon', cursive;
+            font-size: 18px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            margin-top: 10px;
+            animation: fadeInOpacity 2s ease-out; /* Animasi custom */
+        }
+
+        /* Container untuk tombol */
+        .button-container {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column; /* Tombol disusun ke bawah */
+            gap: 15px; /* Jarak antar tombol */
+        }
+
+        /* Gaya untuk tombol */
+        .btn-start {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: #004e92;
+            cursor: pointer;
+            transition: all 0.3s ease; /* Transisi halus saat dihover */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            font-family: 'Permanent Marker', cursive;
+            font-weight: bold;
+        }
+
+        /* Efek hover pada tombol */
+        .btn-start:hover {
+            background-color: #f0f0f0;
+            color: #002c52;
+            transform: scale(1.05); /* Memperbesar tombol saat dihover */
+        }
+
+        /* Keyframes untuk animasi fade-in custom */
+        @keyframes fadeInTop {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInOpacity {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Media queries untuk penyesuaian di layar kecil */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 40px;
+            }
+            p {
+                font-size: 16px;
+            }
+            .btn-start {
+                padding: 12px 25px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg">
+    <h1>Perpustakaan Digital LBM PPHM</h1>
+    <p>Temukan Referensi Terbaik Untuk Kebutuhan Ilmiah Anda.</p>
+    
+    <div class="button-container">
+        <button class="btn-start" onclick="location.href='pencarian.html'">Cari Referensi</button>
+        <button class="btn-start" onclick="location.href='kategori.html'">Pilih Kategori</button>
+        <button class="btn-start" onclick="location.href='tambahmasalah.html'">Tambah Permasalahan</button>
+    </div>
+</div>
+
+</body>
+</html>
